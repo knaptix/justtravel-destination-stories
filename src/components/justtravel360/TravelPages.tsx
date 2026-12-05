@@ -79,7 +79,7 @@ const featuredTrips = [
     detail: "For open roads, mountain air and time to take it all in.",
     image: heroImage,
     alt: "Three travellers looking across a sunlit Himalayan valley",
-    message: destinations[0].message,
+    message: "Hi JUSTTRAVEL360, I'm interested in a curated journey to Spiti Valley. Please share the details.",
     category: "India · Adventure",
   },
   {
@@ -88,7 +88,7 @@ const featuredTrips = [
     detail: "A softer pace, with green backwaters and mornings on the water.",
     image: keralaImage,
     alt: "A houseboat moving through Kerala backwaters among palms",
-    message: destinations[1].message,
+    message: "Hi JUSTTRAVEL360, I'm interested in a curated journey to Kerala. Please share the details.",
     category: "India · Slow travel",
   },
   {
@@ -97,10 +97,12 @@ const featuredTrips = [
     detail: "Mountain landscapes and a thoughtful introduction to the Himalaya.",
     image: bhutanImage,
     alt: "A traditional Bhutanese dzong above a forested mountain valley",
-    message: destinations[3].message,
+    message: "Hi JUSTTRAVEL360, I'm interested in a curated journey to Bhutan. Please share the details.",
     category: "International · Culture",
   },
 ];
+
+const homeDestinations = destinations.filter((destination) => destination.name !== "Rajasthan");
 
 function WhatsAppCta({
   message,
@@ -344,7 +346,7 @@ export function HomePage() {
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[destinations[0], destinations[1], destinations[3]].map((destination) => (
+            {homeDestinations.map((destination) => (
               <DestinationCard key={destination.name} destination={destination} />
             ))}
           </div>
